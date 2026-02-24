@@ -351,18 +351,6 @@ function GameBoard() {
         }
     };
 
-    // Calculate grid template
-    let gridColsClass = "grid-cols-9";
-    let gridRowsClass = "grid-rows-9";
-
-    if (n === 4) {
-        gridColsClass = "grid-cols-4";
-        gridRowsClass = "grid-rows-4";
-    } else if (n === 6) {
-        gridColsClass = "grid-cols-6";
-        gridRowsClass = "grid-rows-6";
-    }
-
     const getSubgridBorders = (r: number, c: number, size: GridSize) => {
         let classes = "";
         if (size === 9) {
@@ -461,7 +449,13 @@ function GameBoard() {
 
                 <div className={`w-full max-w-lg aspect-square bg-gray-800 dark:bg-gray-300 shadow-xl rounded-lg p-1 flex items-center justify-center ${isPaused ? 'opacity-20' : ''} transition-colors duration-200`}>
                     {board.length > 0 ? (
-                        <div className={`grid w-full h-full gap-[1px] bg-blue-700 border-2 border-blue-700 dark:bg-blue-600 dark:border-blue-600 ${gridColsClass} ${gridRowsClass} transition-colors duration-200`}>
+                        <div
+                            className="grid w-full h-full gap-[1px] bg-blue-700 border-2 border-blue-700 dark:bg-blue-600 dark:border-blue-600 transition-colors duration-200"
+                            style={{
+                                gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
+                                gridTemplateRows: `repeat(${n}, minmax(0, 1fr))`
+                            }}
+                        >
                             {board.map((row, r) =>
                                 row.map((cellValue, c) => {
                                     const isSelected = selectedCell?.[0] === r && selectedCell?.[1] === c;
