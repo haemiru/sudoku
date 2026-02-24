@@ -596,6 +596,14 @@ export default function GamePage() {
     return (
         <Suspense fallback={<div className="flex items-center justify-center h-screen w-full bg-gray-50 dark:bg-gray-950 text-gray-500 font-bold transition-colors">Loading...</div>}>
             <GameBoard />
+            {/* 
+              Tailwind v4 Safelist Hack: 
+              Since Tailwind v4 aggressively purges dynamic or conditional classes 
+              that it can't statically analyze easily when building for production,
+              we explicitly render a hidden div containing all the exact class names 
+              we rely on in the logic above.
+            */}
+            <div className="hidden bg-sky-200 dark:bg-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-blue-700 dark:text-blue-300 bg-blue-500 dark:bg-blue-600 dark:text-white bg-blue-300 dark:bg-blue-800 bg-sky-300 dark:bg-slate-600 bg-slate-200" aria-hidden="true" />
         </Suspense>
     );
 }
