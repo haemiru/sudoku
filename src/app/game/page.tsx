@@ -470,10 +470,10 @@ function GameBoard() {
                                     const isAlternateSubgrid = (subgridRow + subgridCol) % 2 !== 0;
 
                                     let baseBg = isAlternateSubgrid
-                                        ? 'bg-[#bbdcf0] dark:bg-[#2b5074]'
-                                        : 'bg-[#e5f1f9] dark:bg-[#1a2d48]';
+                                        ? 'bg-sky-200 dark:bg-slate-700'
+                                        : 'bg-slate-100 dark:bg-slate-800';
                                     let cellBg = baseBg;
-                                    let textStyle = isGiven ? 'text-gray-900 dark:text-gray-100' : 'text-blue-700 dark:text-blue-300';
+                                    let textStyle = isGiven ? 'text-slate-900 dark:text-slate-100' : 'text-blue-700 dark:text-blue-300';
 
                                     if (selectedCell) {
                                         const [sr, sc] = selectedCell;
@@ -484,11 +484,11 @@ function GameBoard() {
                                         const isSameValue = board[sr][sc] === cellValue && cellValue !== 0;
 
                                         if (isSelected) {
-                                            cellBg = 'bg-[#82b1ff] dark:bg-[#3b82f6] text-white dark:text-white';
+                                            cellBg = 'bg-blue-500 dark:bg-blue-600 text-white dark:text-white';
                                         } else if (isSameValue) {
-                                            cellBg = 'bg-[#a3c2fa] dark:bg-[#2563eb]/80';
+                                            cellBg = 'bg-blue-300 dark:bg-blue-800';
                                         } else if (isSameRow || isSameCol || isSameSubgrid) {
-                                            cellBg = isAlternateSubgrid ? 'bg-[#9ac9e8] dark:bg-[#346594]' : 'bg-[#cae2f3] dark:bg-[#244163]';
+                                            cellBg = isAlternateSubgrid ? 'bg-sky-300 dark:bg-slate-600' : 'bg-slate-200 dark:bg-slate-700';
                                         }
                                     }
 
