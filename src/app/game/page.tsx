@@ -447,7 +447,7 @@ function GameBoard() {
                     </div>
                 )}
 
-                <div className={`w-full max-w-lg aspect-square bg-gray-800 dark:bg-gray-300 shadow-xl rounded-lg p-1 flex items-center justify-center ${isPaused ? 'opacity-20' : ''} transition-colors duration-200`}>
+                <div className={`w-full max-w-lg aspect-square bg-gray-800 dark:bg-gray-300 shadow-xl rounded-lg p-1 ${isPaused ? 'opacity-20' : ''} transition-colors duration-200`}>
                     {board.length > 0 ? (
                         <div
                             className="grid w-full h-full gap-[1px] bg-blue-700 border-2 border-blue-700 dark:bg-blue-600 dark:border-blue-600 transition-colors duration-200"
